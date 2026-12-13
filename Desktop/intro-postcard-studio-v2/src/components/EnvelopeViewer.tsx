@@ -34,7 +34,7 @@ export function EnvelopeViewer({ data, onCreateOwn }: EnvelopeViewerProps) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-neutral-950 px-4 py-10 text-neutral-100">
+    <div className="safe-bottom flex min-h-screen flex-col items-center justify-center bg-neutral-950 px-3 py-6 text-neutral-100 sm:px-4 sm:py-10">
       <AnimatePresence mode="wait">
         {!isOpened ? (
           <motion.div

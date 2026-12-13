@@ -151,7 +151,7 @@ export function IntroPostcardCanvas({
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="perspective-1400 mx-auto w-full max-w-[610px] select-none"
+      className="postcard-canvas-root perspective-1400 mx-auto w-full max-w-[610px] select-none"
     >
       <motion.div
         style={{
@@ -180,7 +180,7 @@ export function IntroPostcardCanvas({
           >
             <div
               style={frontSurfaceStyle}
-              className={`relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[14px] p-5 sm:p-6 ${
+              className={`postcard-card-content relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[14px] p-3 sm:p-6 ${
                 theme.animatedBg ? 'animate-rgb-aurora' : ''
               } ${isDark ? 'text-white' : 'text-stone-900'}`}
             >
@@ -422,7 +422,7 @@ export function IntroPostcardCanvas({
           >
             <div
               style={backSurfaceStyle}
-              className={`relative h-full w-full overflow-hidden rounded-[14px] p-4 sm:p-6 ${
+              className={`postcard-card-content relative h-full w-full overflow-hidden rounded-[14px] p-2.5 sm:p-6 ${
                 isDark ? 'text-neutral-100' : 'text-stone-800'
               }`}
             >
