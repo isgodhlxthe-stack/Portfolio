@@ -9,6 +9,9 @@
     "lint": "eslint .",
     "preview": "vite preview"
   },
+  "engines": {
+    "node": "20.x"
+  },
   "dependencies": {
     "canvas-confetti": "^1.9.3",
     "framer-motion": "^11.15.0",
