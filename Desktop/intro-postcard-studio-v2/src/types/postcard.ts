@@ -11,6 +11,7 @@ export type CardStyleId =
 export type CardLayout = 'classic' | 'bento' | 'centerHero' | 'idBadge';
 export type PhotoFrame = 'rounded' | 'polaroid' | 'circle' | 'hexagon';
 export type BadgeIcon = 'code' | 'design' | 'music' | 'camera';
+export type QrMode = 'postcardLink' | 'customUrl';
 
 export interface RgbColor {
   r: number;
@@ -54,6 +55,9 @@ export interface IntroPostcardData {
   contactHandle: string;
   badgeIcon: BadgeIcon;
   isStamped: boolean;
+  showQrCode: boolean;
+  qrMode: QrMode;
+  customQrUrl: string;
 
   // Interactive stickers on front
   stickers: PlacedSticker[];
@@ -79,6 +83,9 @@ export const DEFAULT_INTRO_CARD: IntroPostcardData = {
   contactHandle: '@alex.dev • github.com/alexdev',
   badgeIcon: 'code',
   isStamped: true,
+  showQrCode: true,
+  qrMode: 'postcardLink',
+  customQrUrl: '',
   stickers: [
     {
       id: 'stk-1',

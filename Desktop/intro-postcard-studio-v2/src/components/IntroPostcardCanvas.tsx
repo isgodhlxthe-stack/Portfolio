@@ -1,15 +1,17 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { MapPin, Sparkles, Stamp } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { IntroPostcardData, PlacedSticker } from '../types/postcard';
 import { STYLE_THEMES, BADGE_OPTIONS } from '../utils/presets';
+import { encodeIntroCardToUrl } from '../utils/share';
 
 interface IntroPostcardCanvasProps {
   data: IntroPostcardData;
   isFlipped: boolean;
   isEditable?: boolean;
-  frontRef?: React.RefObject<HTMLDivElement | null>;
-  backRef?: React.RefObject<HTMLDivElement | null>;
+  frontRef?: React.RefObject<HTMLDivElement>;
+  backRef?: React.RefObject<HTMLDivElement>;
   onUpdateSticker?: (id: string, partial: Partial<PlacedSticker>) => void;
   onRemoveSticker?: (id: string) => void;
   onToggleStamp?: () => void;
@@ -57,6 +59,10 @@ export function IntroPostcardCanvas({
   const rgb1 = `rgb(${r1}, ${g1}, ${b1})`;
   const rgb2 = `rgb(${r2}, ${g2}, ${b2})`;
   const glowAlpha = Math.max(0.1, data.glowIntensity / 100);
+  const qrValue =
+    data.qrMode === 'customUrl' && data.customQrUrl.trim()
+      ? data.customQrUrl.trim()
+      : encodeIntroCardToUrl(data);
 
   const isDark = theme.isDark;
 
@@ -509,6 +515,19 @@ export function IntroPostcardCanvas({
                       <Stamp className="h-3 w-3" />
                       {data.isStamped ? 'ลบตราประทับ' : 'ปั๊มตรารับรอง'}
                     </button>
+                  )}
+
+                  {data.showQrCode && (
+                    <div className="mx-auto rounded-md bg-white p-1 shadow-md">
+                      <QRCodeSVG
+                        value={qrValue}
+                        size={48}
+                        level="M"
+                        marginSize={1}
+                        fgColor="#18181b"
+                        bgColor="#ffffff"
+                      />
+                    </div>
                   )}
 
                   <div className="space-y-1.5 pb-0.5">

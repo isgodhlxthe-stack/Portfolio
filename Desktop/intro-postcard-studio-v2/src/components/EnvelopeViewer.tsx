@@ -103,7 +103,7 @@ export function EnvelopeViewer({ data, onCreateOwn }: EnvelopeViewerProps) {
                 style={{ color: accentColor }}
                 className="text-xs font-semibold tracking-widest uppercase"
               >
-                {isFlipped ? 'ด้านหลัง (ความถนัด & สิ่งที่ชอบ)' : 'ด้านหน้า (โปรไฟล์แนะนำตัว)'}
+                {isFlipped ? 'ด้านหลัง (ความถนัด สิ่งที่ชอบ & QR Code)' : 'ด้านหน้า (โปรไฟล์แนะนำตัว)'}
               </p>
               <h2 className="mt-1 text-xl font-bold text-white">
                 {data.displayName} — {data.roleTitle}
@@ -120,7 +120,7 @@ export function EnvelopeViewer({ data, onCreateOwn }: EnvelopeViewerProps) {
                 className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-neutral-950 shadow-lg transition hover:opacity-90 active:scale-95"
               >
                 <RotateCw className="h-4 w-4" />
-                {isFlipped ? 'พลิกดูด้านหน้า' : 'พลิกดูสกิลและสิ่งที่ชอบด้านหลัง'}
+                {isFlipped ? 'พลิกดูด้านหน้า' : 'พลิกดูสกิล สิ่งที่ชอบ & QR Code'}
               </button>
 
               <button
